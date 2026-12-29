@@ -1,0 +1,32 @@
+# El cartel es el código de una caja abierta en la PC: la app la abre y vende en ella.
+appId: dev.jeremysanchez.alcubo
+name: Abrir la caja de la PC
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Atiendo la tienda.*"
+    timeout: 60000
+- tapOn: "Atiendo la tienda.*"
+- extendedWaitUntil:
+    visible: "Agregar AMD Ryzen 5.*"
+    timeout: 15000
+# desde la pantalla de equipos, que queda abierta debajo de la cámara
+- tapOn: ".* Equipos y rol"
+- takeScreenshot: 11-equipos
+- tapOn: "Escanear el código de la PC"
+- extendedWaitUntil:
+    visible: "Ya es la misma caja"
+    timeout: 60000
+- takeScreenshot: 11-misma-caja
+- tapOn: "Ir a cobrar"
+- tapOn: "Agregar AMD Ryzen 9.*"
+- tapOn: "AMD Ryzen 9.*, .*"
+- tapOn: "Yape"
+- tapOn: "Cobrar, .*"
+- assertVisible: "Venta cobrada"
+- tapOn: "Siguiente cliente"
+- tapOn: "Ventas.*"
+- takeScreenshot: 12-ventas-de-los-dos
+- waitForAnimationToEnd:
+    timeout: 8000

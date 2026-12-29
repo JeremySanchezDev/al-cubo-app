@@ -1,0 +1,9 @@
+node_modules
+.expo
+android
+ios
+dist
+src/motor
+src/cubo
+package-lock.json
+AGENTS.md

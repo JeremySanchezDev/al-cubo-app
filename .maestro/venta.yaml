@@ -1,0 +1,66 @@
+# Un cliente en caja: se escanea su pieza, paga en efectivo y se lleva su nota. Después, el resto de pantallas.
+appId: dev.jeremysanchez.alcubo
+name: Vender una pieza
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Atiendo la tienda.*"
+    timeout: 60000
+- tapOn: "Atiendo la tienda.*"
+- extendedWaitUntil:
+    visible: "Agregar AMD Ryzen 5.*"
+    timeout: 15000
+- takeScreenshot: 01-cobrar
+- tapOn: "Escanear"
+- extendedWaitUntil:
+    visible: "Ver la cuenta.*"
+    timeout: 45000
+- assertVisible: "1 de AMD Ryzen 5 8600G"
+- takeScreenshot: 02-escanear
+- tapOn: "Ver la cuenta.*"
+- tapOn: "Agregar una unidad de AMD Ryzen 5 8600G"
+- tapOn: "Efectivo"
+- tapOn: "S/.1,700"
+- assertVisible: "Vuelto"
+- takeScreenshot: 03-cuenta
+- tapOn: "Cobrar, .*"
+- assertVisible: "Venta cobrada"
+- takeScreenshot: 04-nota
+- tapOn: "Siguiente cliente"
+- tapOn: "Buscar una pieza"
+- inputText: "b650"
+- assertVisible: "Agregar Gigabyte B650M.*"
+- takeScreenshot: 05-buscar
+- hideKeyboard
+- tapOn: "Pedidos.*"
+- assertVisible: "Por preparar"
+- takeScreenshot: 06-pedidos
+- tapOn: "Ya está listo"
+- tapOn: "Piezas.*"
+- assertVisible: "Todas"
+- takeScreenshot: 07-piezas
+- tapOn: "AMD Ryzen 5 8600G.*"
+- assertVisible: "S/.849"
+- takeScreenshot: 08-ficha
+- scrollUntilVisible:
+    element: "Cambiar"
+# las ventas de ejemplo cambian con la hora: se parte de lo que hay
+- copyTextFrom: "Existencias: .*"
+- evalScript: ${output.queda = Number(maestro.copiedText.replace(/[^0-9]/g, "")) + 1}
+- tapOn: "Cambiar"
+- scrollUntilVisible:
+    element: "Agregar 1"
+- tapOn: "Agregar 1"
+- assertVisible: "Existencias: ${output.queda}"
+- takeScreenshot: 09-existencias
+- back
+- tapOn: "Ventas.*"
+- assertVisible: "Cobrado"
+- takeScreenshot: 10-ventas
+# lo vendido sigue ahí después de cerrar la app
+- launchApp
+- extendedWaitUntil:
+    visible: "Agregar AMD Ryzen 5.*"
+    timeout: 30000
+- assertVisible: "Quedan ${output.queda}"

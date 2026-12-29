@@ -1,0 +1,32 @@
+# Lo que se escribe se ve, en cada campo. Se mira en las capturas: el texto puede estar y no dibujarse.
+appId: dev.jeremysanchez.alcubo
+name: Escribir en los campos
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Atiendo la tienda.*"
+    timeout: 60000
+- tapOn: "Atiendo la tienda.*"
+- extendedWaitUntil:
+    visible: "Agregar AMD Ryzen 5.*"
+    timeout: 15000
+- tapOn: "Buscar una pieza"
+- inputText: "ryzen"
+- waitForAnimationToEnd
+- takeScreenshot: 21-buscar
+- tapOn: "Borrar la búsqueda"
+- inputText: "rm650"
+- hideKeyboard
+- waitForAnimationToEnd
+- takeScreenshot: 22-buscar-sin-teclado
+- tapOn: "Agregar Corsair RM650.*"
+- tapOn: "Corsair RM650, .*"
+- tapOn: "Efectivo"
+- tapOn: "Con cuánto paga, en soles"
+- inputText: "500"
+- waitForAnimationToEnd
+- takeScreenshot: 23-importe
+- assertVisible: "Vuelto"
+- tapOn: "Cobrar, .*"
+- assertVisible: "Venta cobrada"

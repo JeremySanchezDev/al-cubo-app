@@ -1,0 +1,88 @@
+# Los dos lados del mostrador en un mismo celular: como cliente se pide, como vendedor se prepara y se entrega.
+appId: dev.jeremysanchez.alcubo
+name: Armar una PC, pedirla y entregarla
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Vengo a comprar.*"
+    timeout: 60000
+- takeScreenshot: 31-roles
+- tapOn: "Vengo a comprar.*"
+- extendedWaitUntil:
+    visible: "Agregar AMD Ryzen 5 8600G"
+    timeout: 15000
+- takeScreenshot: 32-catalogo
+# con una placa Intel en el pedido, los AMD avisan que no encajan
+- scrollUntilVisible:
+    element: "Agregar MSI PRO B760M-A DDR4"
+- tapOn: "Agregar MSI PRO B760M-A DDR4"
+- scrollUntilVisible:
+    element: "Ver AMD Ryzen 5 8600G.*"
+    direction: UP
+- assertVisible: ".*No encaja: zócalo distinto"
+- takeScreenshot: 40-no-encaja
+- tapOn: "Ver AMD Ryzen 5 8600G.*"
+- assertVisible: "No encaja con lo que llevas"
+- takeScreenshot: 46-ficha
+- back
+- tapOn: "Solo lo que encaja con lo que llevo"
+- assertNotVisible: ".*No encaja: zócalo distinto"
+- tapOn: "Ver mi pedido"
+- tapOn: "Quitar una unidad de MSI PRO B760M-A DDR4"
+- tapOn: "Ayúdame a armar una PC"
+- tapOn: "Jugar.*"
+- takeScreenshot: 47-armar
+- tapOn: "Llevar todas.*"
+- scrollUntilVisible:
+    element: "Computadora completa: todo encaja"
+- scrollUntilVisible:
+    element: "La tienda, .*"
+- tapOn: "La tienda, .*"
+- assertVisible: "Te la entregan armada y probada."
+- takeScreenshot: 48-completa
+- scrollUntilVisible:
+    element: "¿Cómo lo recibes?"
+- tapOn: "Hacer el pedido.*"
+- assertVisible: "Escribe tu nombre.*"
+- scrollUntilVisible:
+    element: "Tu nombre"
+- tapOn: "Tu nombre"
+- inputText: "Rosa"
+- waitForAnimationToEnd
+- takeScreenshot: 33-escribir-nombre
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Al recogerlo"
+- tapOn: "Al recogerlo"
+- takeScreenshot: 34-pedido
+- tapOn: "Hacer el pedido.*"
+- assertVisible: "Pedido hecho"
+- takeScreenshot: 35-codigo
+- tapOn: "Seguir mirando piezas"
+- tapOn: "Mis compras.*"
+- assertVisible: "Lo están preparando.*"
+- takeScreenshot: 36-mis-compras
+- tapOn: "Lo están preparando.*"
+- scrollUntilVisible:
+    element: "Atenderlo como vendedor"
+- tapOn: "Atenderlo como vendedor"
+- assertVisible: "Rosa"
+- scrollUntilVisible:
+    element: "Ya está listo"
+- tapOn: "Ya está listo"
+- takeScreenshot: 37-entregar
+- scrollUntilVisible:
+    element: "Cobrar y entregar"
+- tapOn: "Cobrar y entregar"
+- assertVisible: "Pedido entregado"
+- tapOn: "Volver"
+- assertVisible: "Por preparar"
+- tapOn: ".* Equipos y rol"
+- scrollUntilVisible:
+    element: "Cambiar a cliente"
+- takeScreenshot: 38-equipos
+- tapOn: "Cambiar a cliente"
+- tapOn: "Mis compras.*"
+- assertVisible: "Entregado.*"
+- takeScreenshot: 39-entregado
