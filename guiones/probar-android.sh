@@ -12,6 +12,9 @@ maestro test --test-output-dir capturas/maestro ".maestro/$PRUEBA.yaml"
 R=$?
 if [ "$PRUEBA" = venta ]; then
   for P in cliente escribir; do
+    # si se reabre mientras Android aún cierra la anterior, se lleva también a la nueva y no llega a cargar
+    adb shell am force-stop dev.jeremysanchez.alcubo
+    sleep 6
     maestro test --test-output-dir "capturas/$P" ".maestro/$P.yaml" || R=1
   done
 fi
