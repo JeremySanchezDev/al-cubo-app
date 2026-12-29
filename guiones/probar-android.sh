@@ -6,7 +6,12 @@ adb install -r "$APK"
 adb shell settings put system screen_off_timeout 1800000
 # que un tropiezo del propio Android virtual no tape la app; si la que cae es la app, se ve abajo
 adb shell settings put global hide_error_dialogs 1
+# Android solo lee ese ajuste cuando cambia algo de la pantalla: sin esto, el aviso de «no responde» de su lanzador salía igual
+adb shell cmd uimode night yes
+adb shell cmd uimode night no
 sleep 15
+# y si alguno salió antes, se quita
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
 adb logcat -c
 maestro test --test-output-dir capturas/maestro ".maestro/$PRUEBA.yaml"
 R=$?
