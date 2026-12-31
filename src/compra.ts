@@ -59,6 +59,14 @@ export const llevarTodas = (ids: readonly string[]): void =>
   });
 /** Se arma en la tienda si la pidió así y la computadora está completa: a medias no hay qué armar. */
 export const vaArmada = (L: readonly Linea[], d: Datos): boolean => d.armada && !!repasar(L)?.completa;
+/** Suma una lista entera, sin pasar de lo que queda. */
+export const llevarLista = (L: readonly Linea[]): void => {
+  const quedan = compras.quedan();
+  pon({
+    lineas: L.reduce((R, { id, n }) => poner(R, id, Math.max(cuantos(R, id), n), quedan[id] ?? 0), ve().lineas),
+    falta: "",
+  });
+};
 export const agregar = (id: string): void => llevar(id, cuantos(ve().lineas, id) + 1);
 export function escribir(x: Partial<Datos>): void {
   const errores = { ...ve().errores };

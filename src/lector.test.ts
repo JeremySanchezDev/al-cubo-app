@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { enlaceCaja, enlaceDe, enlacePedido, enlaceTienda } from "@motor/codigo";
+import { enlaceCaja, enlaceDe, enlaceLista, enlacePedido, enlaceTienda } from "@motor/codigo";
 import { ARTICULOS } from "@/cubo/articulos";
 import { leer, unaVez } from "./lector";
 
@@ -22,6 +22,12 @@ describe("leer un código", () => {
     expect(leer(enlacePedido("al-cubo", "R2912-ACD"), IDS)).toEqual({ que: "pedido", numero: "R2912-ACD" });
     for (const x of [enlacePedido("raiz-cuadrada", "R2912-ACD"), enlaceTienda("al-cubo", "corta")])
       expect(leer(x, IDS).que).toBe("nada");
+  });
+  it("trae entera la lista que se armó en la web", () => {
+    const L = IDS.slice(0, 6).map((id, i) => ({ id, n: i + 1 }));
+    expect(leer(enlaceLista("al-cubo", L), IDS)).toEqual({ que: "lista", lineas: L });
+    expect(leer(enlaceLista("al-cubo", []), IDS)).toEqual({ que: "nada", falta: "Esa lista está vacía." });
+    expect(leer(enlaceLista("raiz-cuadrada", L), IDS).que).toBe("nada");
   });
   it("dice por qué no sirve lo demás", () => {
     expect(leer(enlaceDe("raiz-cuadrada", "monstera"), IDS)).toMatchObject({
